@@ -8,29 +8,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#070b14;
-    --card:rgba(17,24,39,0.6);
-    --border:#1f2937;
-    --border-hover:#334469;
-    --badge:#141b2e;
-    --badge-border:#263252;
-    --text:#e2e8f0;
-    --muted:#94a3b8;
-    --muted2:#64748b;
-    --blue:#3b82f6;
-    --blue-dark:#2563eb;
-    --purple:#8b5cf6;
+    --bg:#070b14; --card:rgba(17,24,39,0.6); --border:#dee2e7; --border-hover:#334469;
+    --badge:#141b2e; --badge-border:#263252; --text:#e2e8f0; --muted:#94a3b8; --muted2:#64748b;
+    --blue:#3b82f6; --blue-dark:#2563eb; --purple:#8b5cf6;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
   body{
-    font-family:'Poppins', sans-serif;
-    color:var(--text);
+    font-family:'Poppins', sans-serif; color:var(--text); line-height:1.6;
     background:
-      radial-gradient(ellipse 900px 500px at 15% 0%, rgba(59,130,246,0.16), transparent 60%),
-      radial-gradient(ellipse 700px 500px at 90% 15%, rgba(139,92,246,0.14), transparent 60%),
+      radial-gradient(ellipse 900px 500px at 15% 0%, #e7e3e329, transparent 60%),
+      radial-gradient(ellipse 700px 500px at 90% 15%, rgba(225, 222, 230, 0.14), transparent 60%),
       var(--bg);
-    scroll-behavior:smooth;
-    line-height:1.6;
   }
   a{color:inherit; text-decoration:none;}
   ul{list-style:none;}
@@ -47,13 +36,13 @@
   .icon{width:16px; height:16px; flex-shrink:0;}
   .icon-lg{width:22px; height:22px; flex-shrink:0;}
   ::-webkit-scrollbar{width:8px;}
-  ::-webkit-scrollbar-thumb{background:#2a3550; border-radius:4px;}
+  ::-webkit-scrollbar-thumb{background:#b8babe; border-radius:4px;}
   .btn{display:inline-flex; align-items:center; gap:8px; padding:12px 26px; border-radius:999px; font-size:.9rem; font-weight:500; cursor:pointer; border:none; transition:background .2s ease;}
   .btn-primary{background:var(--blue-dark); color:#fff;}
-  .btn-primary:hover{background:#1d4ed8;}
+  .btn-primary:hover{background:#babdc5;}
   .btn-outline{background:transparent; border:1px solid #4b5563; color:var(--text);}
   .btn-outline:hover{background:#1f2937;}
- 
+
   /* NAV */
   nav{position:fixed; top:0; left:0; right:0; z-index:50; background:rgba(7,11,20,0.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--border);}
   .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:16px 24px; max-width:1200px; margin:0 auto;}
@@ -62,18 +51,12 @@
   .nav-links a{padding-bottom:4px; border-bottom:2px solid transparent; transition:color .2s, border-color .2s;}
   .nav-links a.active, .nav-links a:hover{color:#fff; border-bottom-color:var(--blue);}
   .nav-right{display:flex; align-items:center; gap:14px;}
-  .nav-links{display:flex; gap:32px; font-size:.9rem; color:var(--muted);}
-  .nav-links a{padding-bottom:4px; border-bottom:2px solid transparent; transition:color .2s, border-color .2s;}
-  .nav-links a.active, .nav-links a:hover{color:#fff; border-bottom-color:var(--blue);}
   .menu-toggle{display:none; background:none; border:none; color:var(--text); cursor:pointer;}
   .mobile-menu{display:none; flex-direction:column; gap:4px; padding:0 24px 16px; font-size:.9rem; color:var(--muted);}
   .mobile-menu a{padding:8px 0;}
   .mobile-menu.open{display:flex;}
-  @media(max-width:768px){
-    .nav-links, .resume-btn-desktop{display:none;}
-    .menu-toggle{display:block;}
-  }
- 
+  @media(max-width:768px){ .nav-links{display:none;} .menu-toggle{display:block;} }
+
   /* HERO */
   .hero{padding:150px 0 90px; display:grid; grid-template-columns:1fr; gap:48px; align-items:center;}
   @media(min-width:900px){ .hero{grid-template-columns:1fr 1fr;} }
@@ -87,31 +70,14 @@
   .socials a:hover{color:#fff;}
   .photo-wrap{display:flex; justify-content:center; position:relative;}
   .photo-ring{
-    width:280px;
-    height:280px;
-    position:relative;
-    border-radius:50%;
-    clip-path:circle(50% at 50% 50%);
-    border:4px solid rgba(59,130,246,0.6);
-    overflow:hidden;
-    background:#1f2937;
+    width:280px; height:280px; position:relative; border-radius:50%; clip-path:circle(50% at 50% 50%);
+    border:4px solid rgba(59,130,246,0.6); overflow:hidden; background:#1f2937;
     box-shadow:0 0 0 1px rgba(59,130,246,.35), 0 0 60px 10px rgba(59,130,246,.15);
   }
   @media(min-width:900px){ .photo-ring{width:320px; height:320px;} }
-  .photo-ring img{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    object-position:center 20%;
-    transform:scale(1.08);
-    border-radius:50% !important;
-    clip-path:inherit;
-  }
-  .role-tag{position:absolute; bottom:16px; right:24px; background:var(--blue-dark); font-size:.75rem; padding:6px 16px; border-radius:999px; font-weight:500; box-shadow:0 4px 12px rgba(0,0,0,.3);}
- 
-  /* ABOUT GRID */
+  .photo-ring img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 20%; transform:scale(1.08); border-radius:50% !important; clip-path:inherit;}
+
+  /* ABOUT */
   .about-grid{display:grid; grid-template-columns:1fr; gap:32px; margin-bottom:80px;}
   @media(min-width:900px){ .about-grid{grid-template-columns:2fr 1fr;} }
   .about-text{padding:34px; display:flex; flex-direction:column; gap:16px; color:#cbd5e1;}
@@ -120,7 +86,7 @@
   .stat .num{font-size:1.8rem; font-weight:700; color:#60a5fa;}
   .stat:nth-child(2n) .num{color:#a78bfa;}
   .stat .label{color:var(--muted); font-size:.85rem; margin-top:4px;}
- 
+
   /* SKILLS */
   .skills-grid{display:grid; grid-template-columns:1fr; gap:24px; margin-bottom:24px;}
   @media(min-width:800px){ .skills-grid{grid-template-columns:1fr 1fr;} }
@@ -128,7 +94,7 @@
   .skill-card.alt{border-left-color:var(--purple);}
   .skill-card h3{margin-bottom:16px; font-weight:600;}
   .skill-badges{display:flex; flex-wrap:wrap; gap:12px;}
- 
+
   /* EXPERIENCE */
   .exp-card{padding:32px; border-left:4px solid var(--blue);}
   .exp-head{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; margin-bottom:14px;}
@@ -139,24 +105,38 @@
   .exp-card ul{color:#cbd5e1; font-size:.9rem;}
   .exp-card li{margin-bottom:8px; padding-left:18px; position:relative;}
   .exp-card li::before{content:"•"; position:absolute; left:0; color:#60a5fa;}
- 
+
   /* EDUCATION */
-  .edu-grid{display:grid; grid-template-columns:1fr; gap:24px; margin-bottom:64px;}
+  .edu-grid{display:grid; grid-template-columns:1fr; gap:24px;}
   @media(min-width:800px){ .edu-grid{grid-template-columns:1fr 1fr;} }
   .edu-card{padding:24px;}
   .edu-icon{width:40px; height:40px; border-radius:10px; background:var(--badge); border:1px solid var(--badge-border); display:flex; align-items:center; justify-content:center; margin-bottom:12px;}
   .eyebrow{font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted2); margin-bottom:4px;}
   .edu-title{font-weight:600; margin-bottom:8px;}
   .edu-big{font-size:1.6rem; font-weight:700; color:#60a5fa;}
- 
+
   /* CERTS */
   .cert-grid{display:grid; grid-template-columns:1fr; gap:20px;}
   @media(min-width:640px){ .cert-grid{grid-template-columns:repeat(3,1fr);} }
-  .cert-card{padding:24px; text-align:center;}
+  .cert-card{padding:24px; text-align:center; cursor:pointer;}
+  .cert-card:focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
   .cert-card .edu-icon{margin:0 auto 12px;}
   .cert-card .title{font-weight:600; font-size:.9rem;}
   .cert-card .issuer{font-size:.75rem; color:var(--muted2); margin-top:4px;}
- 
+  .view-hint{font-size:.75rem; color:#60a5fa; margin-top:10px; display:inline-block;}
+  .cert-card:hover .view-hint{text-decoration:underline;}
+
+  /* CERT MODAL */
+  .cert-modal{position:fixed; inset:0; z-index:100; background:rgba(3,6,12,.85); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:24px;}
+  .cert-modal.open{display:flex;}
+  .cert-modal-box{position:relative; width:100%; max-width:900px; max-height:90vh; background:#0d1424; border:1px solid var(--border-hover); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:12px;}
+  .cert-modal-title{font-weight:600; padding-right:40px;}
+  .cert-modal-body{overflow:auto; flex:1; display:flex; justify-content:center;}
+  .cert-modal-body img{max-height:72vh; width:auto; border-radius:8px;}
+  .cert-modal-body iframe{width:100%; height:72vh; border:none; border-radius:8px; background:#fff;}
+  .cert-close{position:absolute; top:12px; right:12px; width:34px; height:34px; border-radius:50%; border:1px solid var(--badge-border); background:var(--badge); color:#fff; font-size:1.2rem; cursor:pointer; line-height:1;}
+  .cert-close:hover{background:var(--blue-dark);}
+
   /* PROJECTS */
   .projects-grid{display:grid; grid-template-columns:1fr; gap:32px;}
   @media(min-width:900px){ .projects-grid{grid-template-columns:repeat(3,1fr);} }
@@ -168,7 +148,7 @@
   .tags{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;}
   .tag{background:var(--badge); border:1px solid var(--badge-border); padding:4px 12px; border-radius:999px; font-size:.75rem;}
   .gh-link{color:#60a5fa; font-size:.9rem; display:inline-flex; align-items:center; gap:6px;}
- 
+
   /* CONTACT */
   .contact-grid{display:grid; grid-template-columns:1fr; gap:32px;}
   @media(min-width:900px){ .contact-grid{grid-template-columns:1fr 1fr;} }
@@ -183,21 +163,30 @@
   .field input, .field textarea{background:var(--bg); border:1px solid #2a3550; border-radius:10px; padding:10px 14px; color:var(--text); font-family:inherit; font-size:.9rem; outline:none; transition:border-color .2s;}
   .field input:focus, .field textarea:focus{border-color:var(--blue);}
   .send-status{grid-column:1/-1; text-align:center; color:#4ade80; font-size:.8rem;}
- 
+
   footer{border-top:1px solid var(--border); padding:32px 0;}
   .footer-inner{display:flex; flex-direction:column; gap:16px; align-items:center; text-align:center;}
   @media(min-width:700px){ .footer-inner{flex-direction:row; justify-content:space-between; text-align:left;} }
   .footer-inner .muted{color:var(--muted2); font-size:.85rem;}
- 
+
   #backToTop{position:fixed; bottom:24px; right:24px; width:46px; height:46px; border-radius:50%; background:var(--blue-dark); border:none; color:#fff; display:none; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.35); z-index:40;}
   #backToTop.show{display:flex;}
- 
+
   .reveal{opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease;}
   .reveal.in{opacity:1; transform:translateY(0);}
 </style>
 </head>
 <body>
- 
+
+<!-- Reusable icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.9-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 2.5-.34c.85 0 1.71.11 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></symbol>
+  <symbol id="i-li" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5C4.98 4.88 3.9 6 2.5 6S0 4.88 0 3.5 1.1 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zM8.5 8.5h3.8v2h.06c.53-1 1.83-2 3.76-2 4 0 4.75 2.6 4.75 6V23h-4v-6.5c0-1.55-.03-3.55-2.17-3.55-2.17 0-2.5 1.7-2.5 3.44V23h-4V8.5z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 8l9 6 9-6M3 6h18v12H3z"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5L6 22l6-3 6 3-2.5-8.5"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 12h14m0 0l-6-6m6 6l-6 6"/></symbol>
+</svg>
+
 <!-- NAVBAR -->
 <nav>
   <div class="nav-inner">
@@ -207,6 +196,7 @@
         <a href="#home" class="active" data-nav="home">Home</a>
         <a href="#about" data-nav="about">About</a>
         <a href="#projects" data-nav="projects">Projects</a>
+        <a href="#certifications" data-nav="certifications">Certifications</a>
         <a href="#contact" data-nav="contact">Contact</a>
       </div>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
@@ -218,47 +208,42 @@
     <a href="#home" data-nav="home">Home</a>
     <a href="#about" data-nav="about">About</a>
     <a href="#projects" data-nav="projects">Projects</a>
+    <a href="#certifications" data-nav="certifications">Certifications</a>
     <a href="#contact" data-nav="contact">Contact</a>
-    <a href="assets/AS_Resume.pdf" download style="color:#60a5fa;">Download Resume</a>
+    <a href="assets/AS_Resume.pdf" download style="color:#60a5fa;">Download CV</a>
   </div>
 </nav>
- 
+
 <!-- HOME -->
 <section id="home" class="container hero">
   <div class="reveal in">
     <h1>Hi all, I am<br><span class="gradient-text">Avani Sharma</span></h1>
-    <h2>Aspiring Data Engineer</h2>
-    <p>I'm an aspiring Data Engineer and BCA graduate building strong foundations in Python, SQL, ETL, cloud services, and data pipelines.</p>
+    <h2>I am passionate <span id="role">Data Engineer.</span></h2>
     <div class="hero-actions">
       <a href="assets/AS_Resume.pdf" download class="btn btn-primary">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
         Download Resume
       </a>
-      <a href="#projects" class="btn btn-outline">View Projects
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
-      </a>
-      <a href="#contact" class="btn btn-outline">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l9 6 9-6M3 6h18v12H3z"/></svg>
-        Contact Me
-      </a>
+      <a href="#projects" class="btn btn-outline">View Projects <svg class="icon"><use href="#i-arrow"/></svg></a>
+      <a href="#contact" class="btn btn-outline"><svg class="icon"><use href="#i-mail"/></svg> Contact Me</a>
     </div>
     <div class="socials">
-      <a href="https://github.com/Avani-Sharma" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon-lg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.9-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 2.5-.34c.85 0 1.71.11 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></a>
-      <a href="https://www.linkedin.com/in/avani-sharma-" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon-lg" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.9 6 2.5 6S0 4.88 0 3.5 1.1 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zM8.5 8.5h3.8v2h.06c.53-1 1.83-2 3.76-2 4 0 4.75 2.6 4.75 6V23h-4v-6.5c0-1.55-.03-3.55-2.17-3.55-2.17 0-2.5 1.7-2.5 3.44V23h-4V8.5z"/></svg></a>
-      <a href="mailto:avanisharma2405@gmail.com" aria-label="Email"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l9 6 9-6M3 6h18v12H3z"/></svg></a>
+      <a href="https://github.com/Avani-Sharma" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon-lg"><use href="#i-gh"/></svg></a>
+      <a href="https://www.linkedin.com/in/avani-sharma-" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon-lg"><use href="#i-li"/></svg></a>
+      <a href="mailto:avanisharma2405@gmail.com" aria-label="Email"><svg class="icon-lg"><use href="#i-mail"/></svg></a>
     </div>
   </div>
   <div class="photo-wrap reveal in">
     <div class="photo-ring">
-      <img src="assets/avani-photo.jpeg" alt="Avani Sharma" />
+      <img src="assets/avani_photo.jpg" alt="Avani Sharma" />
     </div>
   </div>
 </section>
- 
+
 <!-- ABOUT -->
 <section id="about" class="container section">
   <div class="section-head reveal"><h2>About <span class="gradient-text">Me</span></h2><div class="underline"></div></div>
- 
+
   <div class="about-grid reveal">
     <div class="card about-text">
       <p>I am a BCA (Bachelor of Computer Applications) graduate with 80%. After graduation, I pursued specialized learning in Data Engineering to build strong expertise in cloud technologies, ETL pipelines, and scalable data solutions.</p>
@@ -272,7 +257,7 @@
       <div class="card stat"><div class="num">Data Engineer</div><div class="label">Career Focus</div></div>
     </div>
   </div>
- 
+
   <!-- SKILLS -->
   <div class="section-head reveal"><h2>Skills & <span class="gradient-text">Technologies</span></h2><div class="underline"></div></div>
   <div class="skills-grid">
@@ -318,7 +303,7 @@
       </div>
     </div>
   </div>
- 
+
   <!-- EXPERIENCE -->
   <div class="section-head reveal" style="margin-top:64px;"><h2>Experience</h2><div class="underline"></div></div>
   <div class="card exp-card reveal">
@@ -328,9 +313,8 @@
           <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
           Data Engineer Trainee
         </h3>
-        <a href="#" class="company">Regex Software
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
-        </a>
+        <!-- Company website ho to: <a href="https://..." target="_blank" rel="noopener" class="company">Regex Software</a> -->
+        <span class="company">Regex Software</span>
       </div>
       <div class="exp-meta">
         <div><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>August 2025 – Present</div>
@@ -346,7 +330,7 @@
       <li>Built practical cloud-based data engineering solutions.</li>
     </ul>
   </div>
- 
+
   <!-- EDUCATION -->
   <div class="section-head reveal" style="margin-top:64px;"><h2>Education</h2><div class="underline"></div></div>
   <div class="edu-grid">
@@ -364,101 +348,175 @@
       <p style="color:var(--muted); font-size:.9rem;">Building expertise in cloud data engineering, ETL pipelines & big data technologies through hands-on projects.</p>
     </div>
   </div>
- 
-  <!-- PROJECTS -->
+</section>
+
+<!-- PROJECTS -->
 <section id="projects" class="container section">
   <div class="section-head reveal"><h2>Projects</h2><div class="underline"></div></div>
-  <div class="projects-grid">
-    <div class="card project-card reveal">
+
+  <div class="projects-grid" id="projectsGrid">
+
+    <!-- 1. Healthcare -->
+    <div class="card project-card reveal" tabindex="0">
       <div class="project-thumb" style="background:linear-gradient(135deg,#1e3a8a,#1f2937);">
         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
       </div>
       <div class="project-body">
         <h3>Healthcare Data Platform</h3>
-        <p>Designed and built a healthcare data pipeline using Azure Data Factory for efficient ingestion, transformation, and analytics-ready storage.</p>
         <div class="tags"><span class="tag">Azure Data Factory</span><span class="tag">Azure Synapse</span><span class="tag">Python</span><span class="tag">SQL</span></div>
-        <a href="https://github.com/Avani-Sharma/Healthcare_Data_Platform" target="_blank" rel="noopener" class="gh-link">
-          <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.9-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 2.5-.34c.85 0 1.71.11 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
-          View on GitHub
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
-        </a>
+      </div>
+      <div class="project-overlay">
+        <p>Designed and built a healthcare data pipeline using Azure Data Factory for efficient ingestion, transformation, and analytics-ready storage.</p>
+        <div class="overlay-links">
+          <a href="https://github.com/Avani-Sharma/Healthcare_Data_Platform" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon-lg"><use href="#i-gh"/></svg></a>
+          <a href="https://github.com/Avani-Sharma/Healthcare_Data_Platform" target="_blank" rel="noopener" aria-label="Open repository"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+        </div>
       </div>
     </div>
- 
-    <div class="card project-card reveal">
+
+    <!-- 2. NYC Taxi -->
+    <div class="card project-card reveal" tabindex="0">
+      <div class="project-thumb" style="background:linear-gradient(135deg,#78350f,#1f2937);">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fcd34d" stroke-width="1.5"><path d="M5 17h14M3 13l2-6h14l2 6v4H3zM7 17v2M17 17v2"/></svg>
+      </div>
+      <div class="project-body">
+        <h3>NYC Taxi Project</h3>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Jupyter</span></div>
+      </div>
+      <div class="project-overlay">
+        <p>Analysed NYC taxi trip data to find trip patterns, peak hours, fares and trends using Python and Jupyter Notebook.</p>
+        <div class="overlay-links">
+          <a href="https://github.com/Avani-Sharma/NYC-taxi-project" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon-lg"><use href="#i-gh"/></svg></a>
+          <a href="https://github.com/Avani-Sharma/NYC-taxi-project" target="_blank" rel="noopener" aria-label="Open repository"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Airport -->
+    <div class="card project-card reveal" tabindex="0">
+      <div class="project-thumb" style="background:linear-gradient(135deg,#0f766e,#1f2937);">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="1.5"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+      </div>
+      <div class="project-body">
+        <h3>Airport Project</h3>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Data Analysis</span><span class="tag">Jupyter</span></div>
+      </div>
+      <div class="project-overlay">
+        <p>Data analysis project on airport and flight data, covering cleaning, exploration and insights using Python and Jupyter Notebook.</p>
+        <div class="overlay-links">
+          <a href="https://github.com/Avani-Sharma/airport_project-" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon-lg"><use href="#i-gh"/></svg></a>
+          <a href="https://github.com/Avani-Sharma/airport_project-" target="_blank" rel="noopener" aria-label="Open repository"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. GlobalMart (View All ke baad dikhega) -->
+    <div class="card project-card extra" tabindex="0">
       <div class="project-thumb" style="background:linear-gradient(135deg,#4c1d95,#1f2937);">
         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
       </div>
       <div class="project-body">
         <h3>GlobalMart Retail Data Platform</h3>
-        <p>Built a retail data platform to process transactional sales data using ETL workflows and cloud-based data warehousing.</p>
         <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Snowflake</span><span class="tag">Azure</span></div>
-        <a href="https://github.com/Avani-Sharma/globalmart-retail-data-platform" target="_blank" rel="noopener" class="gh-link">
-          <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.9-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 2.5-.34c.85 0 1.71.11 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
-          View on GitHub
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
-        </a>
+      </div>
+      <div class="project-overlay">
+        <p>Built a retail data platform to process transactional sales data using ETL workflows and cloud-based data warehousing.</p>
+        <div class="overlay-links">
+          <a href="https://github.com/Avani-Sharma/globalmart-retail-data-platform" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon-lg"><use href="#i-gh"/></svg></a>
+          <a href="https://github.com/Avani-Sharma/globalmart-retail-data-platform" target="_blank" rel="noopener" aria-label="Open repository"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+        </div>
       </div>
     </div>
- 
-    <div class="card project-card reveal">
+
+    <!-- 5. Volume Control (View All ke baad dikhega) -->
+    <div class="card project-card extra" tabindex="0">
       <div class="project-thumb" style="background:linear-gradient(135deg,#374151,#111827);">
         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#d1d5db" stroke-width="1.5"><path d="M18 11V6a2 2 0 00-2-2 2 2 0 00-2 2M14 10V4a2 2 0 00-2-2 2 2 0 00-2 2v2M10 10.5V6a2 2 0 00-2-2 2 2 0 00-2 2v8M6 14l-1.5-1.5a2 2 0 00-3 2.6l4.4 5.4a4 4 0 003 1.5h4a4 4 0 004-4v-4a2 2 0 00-2-2h-2"/></svg>
       </div>
       <div class="project-body">
         <h3>Volume Control using Hand Gestures</h3>
-        <p>Developed a real-time computer vision application using OpenCV and MediaPipe to control system volume through hand gestures.</p>
         <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">MediaPipe</span></div>
-        <a href="https://github.com/Avani-Sharma/Volume_Control_Gesture" target="_blank" rel="noopener" class="gh-link">
-          <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.9-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 2.5-.34c.85 0 1.71.11 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
-          View on GitHub
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
-        </a>
+      </div>
+      <div class="project-overlay">
+        <p>Developed a real-time computer vision application using OpenCV and MediaPipe to control system volume through hand gestures.</p>
+        <div class="overlay-links">
+          <a href="https://github.com/Avani-Sharma/Volume_Control_Gesture" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon-lg"><use href="#i-gh"/></svg></a>
+          <a href="https://github.com/Avani-Sharma/Volume_Control_Gesture" target="_blank" rel="noopener" aria-label="Open repository"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+        </div>
       </div>
     </div>
   </div>
-</section>
- 
-  <!-- CERTIFICATIONS -->
-  <div class="section-head reveal"><h2>Certifications</h2><div class="underline"></div></div>
-  <div class="cert-grid">
-    <div class="card cert-card reveal">
-      <div class="edu-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5L6 22l6-3 6 3-2.5-8.5"/></svg></div>
-      <div class="title">Python (Basic)</div>
-      <div class="issuer">HackerRank</div>
-    </div>
-    <div class="card cert-card reveal">
-      <div class="edu-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5L6 22l6-3 6 3-2.5-8.5"/></svg></div>
-      <div class="title">SQL (Basic)</div>
-      <div class="issuer">HackerRank</div>
-    </div>
-    <div class="card cert-card reveal">
-      <div class="edu-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5L6 22l6-3 6 3-2.5-8.5"/></svg></div>
-      <div class="title">Exploring Data Transformation with Google Cloud</div>
-      <div class="issuer">Simplilearn</div>
-    </div>
+
+  <div style="text-align:center; margin-top:40px;">
+    <button class="btn btn-primary" id="viewAllBtn" type="button">
+      <span id="viewAllLabel">View All</span>
+      <svg class="icon" id="viewAllIcon"><use href="#i-arrow"/></svg>
+    </button>
   </div>
 </section>
- 
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="container section">
+  <div class="section-head reveal"><h2>Certifications</h2><div class="underline"></div></div>
+  <div class="cert-grid">
+
+  <div class="card cert-card reveal" data-cert="assets/python_certificate.jpg" data-title="Python (Basic) – HackerRank" tabindex="0" role="button">
+    <div class="edu-icon"><svg class="icon-lg"><use href="#i-award"/></svg></div>
+    <div class="title">Python (Basic)</div>
+    <div class="issuer">HackerRank</div>
+    <span class="view-hint">View certificate →</span>
+  </div>
+
+  <div class="card cert-card reveal" data-cert="assets/sql_certificate.jpg" data-title="SQL (Basic) – HackerRank" tabindex="0" role="button">
+    <div class="edu-icon"><svg class="icon-lg"><use href="#i-award"/></svg></div>
+    <div class="title">SQL (Basic)</div>
+    <div class="issuer">HackerRank</div>
+    <span class="view-hint">View certificate →</span>
+  </div>
+
+  <div class="card cert-card reveal" data-cert="assets/deloitte_certificate.jpg" data-title="Deloitte Certificate" tabindex="0" role="button">
+    <div class="edu-icon"><svg class="icon-lg"><use href="#i-award"/></svg></div>
+    <div class="title">Deloitte Certificate</div>
+    <div class="issuer">Deloitte</div>
+    <span class="view-hint">View certificate →</span>
+  </div>
+
+  <div class="card cert-card reveal" data-cert="assets/Be10x_certificate.jpg" data-title="Be10x Participation Certificate" tabindex="0" role="button">
+    <div class="edu-icon"><svg class="icon-lg"><use href="#i-award"/></svg></div>
+    <div class="title">Be10x Participation</div>
+    <div class="issuer">Be10x</div>
+    <span class="view-hint">View certificate →</span>
+  </div>
+
+  <div class="card cert-card reveal" data-cert="assets/Data_Analytics_with_Generative_AI_certificate.jpg" data-title="Data Analytics Certificate" tabindex="0" role="button">
+    <div class="edu-icon"><svg class="icon-lg"><use href="#i-award"/></svg></div>
+    <div class="title">Data Analytics</div>
+    <div class="issuer">ISSUER NAME</div>
+    <span class="view-hint">View certificate →</span>
+  </div>
+
+</div>
+</section>
+
 <!-- CONTACT -->
 <section id="contact" class="container section">
   <div class="section-head reveal"><h2>Get in <span class="gradient-text">Touch</span></h2><div class="underline"></div></div>
   <div class="contact-grid">
     <div class="reveal">
       <a class="card contact-item" href="mailto:avanisharma2405@gmail.com">
-        <div class="icon-box"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l9 6 9-6M3 6h18v12H3z"/></svg></div>
+        <div class="icon-box"><svg class="icon-lg"><use href="#i-mail"/></svg></div>
         <div><div class="eyebrow">Email</div><div>avanisharma2405@gmail.com</div></div>
       </a>
       <a class="card contact-item" href="https://github.com/Avani-Sharma" target="_blank" rel="noopener">
-        <div class="icon-box"><svg class="icon-lg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.9-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 2.5-.34c.85 0 1.71.11 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></div>
+        <div class="icon-box"><svg class="icon-lg"><use href="#i-gh"/></svg></div>
         <div><div class="eyebrow">GitHub</div><div>Avani-Sharma</div></div>
       </a>
       <a class="card contact-item" href="https://www.linkedin.com/in/avani-sharma-" target="_blank" rel="noopener">
-        <div class="icon-box"><svg class="icon-lg" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.9 6 2.5 6S0 4.88 0 3.5 1.1 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zM8.5 8.5h3.8v2h.06c.53-1 1.83-2 3.76-2 4 0 4.75 2.6 4.75 6V23h-4v-6.5c0-1.55-.03-3.55-2.17-3.55-2.17 0-2.5 1.7-2.5 3.44V23h-4V8.5z"/></svg></div>
+        <div class="icon-box"><svg class="icon-lg"><use href="#i-li"/></svg></div>
         <div><div class="eyebrow">LinkedIn</div><div>avani-sharma-</div></div>
       </a>
     </div>
- 
+
     <form class="card reveal" id="contactForm">
       <div class="field"><label>Name</label><input type="text" name="name" placeholder="Your name" required></div>
       <div class="field"><label>Email</label><input type="email" name="email" placeholder="you@email.com" required></div>
@@ -474,31 +532,40 @@
     </form>
   </div>
 </section>
- 
+
 <footer>
   <div class="container footer-inner">
     <div class="muted">© 2026 Avani Sharma</div>
     <div class="socials">
-      <a href="https://github.com/Avani-Sharma" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon-lg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.9-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 2.5-.34c.85 0 1.71.11 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></a>
-      <a href="https://www.linkedin.com/in/avani-sharma-" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon-lg" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.9 6 2.5 6S0 4.88 0 3.5 1.1 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zM8.5 8.5h3.8v2h.06c.53-1 1.83-2 3.76-2 4 0 4.75 2.6 4.75 6V23h-4v-6.5c0-1.55-.03-3.55-2.17-3.55-2.17 0-2.5 1.7-2.5 3.44V23h-4V8.5z"/></svg></a>
-      <a href="mailto:avanisharma2405@gmail.com" aria-label="Email"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l9 6 9-6M3 6h18v12H3z"/></svg></a>
+      <a href="https://github.com/Avani-Sharma" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon-lg"><use href="#i-gh"/></svg></a>
+      <a href="https://www.linkedin.com/in/avani-sharma-" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon-lg"><use href="#i-li"/></svg></a>
+      <a href="mailto:avanisharma2405@gmail.com" aria-label="Email"><svg class="icon-lg"><use href="#i-mail"/></svg></a>
     </div>
   </div>
 </footer>
- 
+
 <button id="backToTop" aria-label="Back to top">
   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5m0 0l-6 6m6-6l6 6"/></svg>
 </button>
- 
+
+<!-- CERTIFICATE MODAL -->
+<div class="cert-modal" id="certModal" aria-hidden="true">
+  <div class="cert-modal-box">
+    <button class="cert-close" id="certClose" aria-label="Close">×</button>
+    <div class="cert-modal-title" id="certTitle"></div>
+    <div class="cert-modal-body" id="certBody"></div>
+  </div>
+</div>
+
 <script>
   // Mobile menu toggle
   const menuToggle = document.getElementById('menuToggle');
   const mobileMenu = document.getElementById('mobileMenu');
   menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('open'));
   mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
- 
+
   // Rotating role text
-  const roles = ["Data Engineer", "SQL Developer", "Python Developer"];
+  const roles = ["Data Engineer.", "Data Analyst."];
   let roleIndex = 0;
   const roleEl = document.getElementById('role');
   setInterval(() => {
@@ -509,9 +576,9 @@
       roleEl.style.opacity = 1;
     }, 300);
   }, 2200);
- 
+
   // Scroll spy for nav
-  const sections = ['home', 'about', 'projects', 'contact'].map(id => document.getElementById(id));
+  const sections = ['home', 'about', 'projects', 'certifications', 'contact'].map(id => document.getElementById(id));
   const navAnchors = document.querySelectorAll('[data-nav]');
   const spyObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -521,9 +588,8 @@
     });
   }, { rootMargin: '-40% 0px -55% 0px' });
   sections.forEach(sec => sec && spyObserver.observe(sec));
- 
+
   // Reveal on scroll
-  const revealEls = document.querySelectorAll('.reveal');
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -532,8 +598,8 @@
       }
     });
   }, { threshold: 0.15 });
-  revealEls.forEach(el => revealObserver.observe(el));
- 
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
   // Back to top button
   const backToTop = document.getElementById('backToTop');
   window.addEventListener('scroll', () => {
@@ -542,7 +608,36 @@
   backToTop.addEventListener('click', () => {
     document.getElementById('home').scrollIntoView({ behavior: 'smooth' });
   });
- 
+
+  // Certificate modal
+  const certModal = document.getElementById('certModal');
+  const certBody = document.getElementById('certBody');
+  const certTitle = document.getElementById('certTitle');
+
+  function openCert(card){
+    const src = card.dataset.cert;
+    certTitle.textContent = card.dataset.title;
+    certBody.innerHTML = src.toLowerCase().endsWith('.pdf')
+      ? `<iframe src="${src}"></iframe>`
+      : `<img src="${src}" alt="${card.dataset.title}">`;
+    certModal.classList.add('open');
+    certModal.setAttribute('aria-hidden', 'false');
+  }
+  function closeCert(){
+    certModal.classList.remove('open');
+    certModal.setAttribute('aria-hidden', 'true');
+    certBody.innerHTML = '';
+  }
+  document.querySelectorAll('.cert-card').forEach(card => {
+    card.addEventListener('click', () => openCert(card));
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCert(card); }
+    });
+  });
+  document.getElementById('certClose').addEventListener('click', closeCert);
+  certModal.addEventListener('click', e => { if (e.target === certModal) closeCert(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCert(); });
+
   // Contact form
   const form = document.getElementById('contactForm');
   const sendStatus = document.getElementById('sendStatus');
@@ -555,4 +650,3 @@
 </script>
 </body>
 </html>
- 
